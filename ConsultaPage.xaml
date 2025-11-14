@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Biblioteca.ConsultaPage"
+             Title="Consulta"
+             BackgroundColor="LightSeaGreen">
+    <ScrollView>
+        <VerticalStackLayout 
+            Padding="20" 
+            Spacing="15">
+
+            <Label 
+                Text="Buscar por:" 
+                FontAttributes="Bold" />
+
+            <HorizontalStackLayout 
+                Spacing="20">
+                
+                <RadioButton 
+                    x:Name="rbAutor"
+                    Content="Autor"
+                    GroupName="Filtro" 
+                    IsChecked="True"
+                    CheckedChanged="OnFiltroChanged" />
+                
+                <RadioButton 
+                    x:Name="rbEditorial" 
+                    Content="Editorial" 
+                    GroupName="Filtro"
+                    CheckedChanged="OnFiltroChanged" />
+            </HorizontalStackLayout>
+
+            <Label 
+                Text="Autores / Editoriales:" 
+                FontAttributes="Bold" />
+            
+            <CollectionView 
+                x:Name="listaFiltro"
+                SelectionMode="Single"
+                SelectionChanged="OnFiltroSeleccionado">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Label 
+                            Text="{Binding .}" 
+                            FontSize="16" 
+                            Padding="5" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            
+            <Label 
+                Text="Títulos:" 
+                FontAttributes="Bold" />
+            
+            <CollectionView 
+                x:Name="listaTitulos"
+                SelectionMode="Single">
+                
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Label 
+                            Text="{Binding Titulo}" 
+                            FontSize="16" 
+                            Padding="5">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer 
+                                    NumberOfTapsRequired="2"
+                                    Tapped="OnTituloDobleClick" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            
+            <Label 
+                Text="Portada:" 
+                FontAttributes="Bold" />
+            <Image 
+                x:Name="imgPortada" 
+                HeightRequest="200" 
+                Aspect="AspectFit" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Biblioteca.MainPage"
+             Title="Principal">
+
+    <Grid>
+            <Image
+               Source="biblio.png" 
+               Aspect="AspectFill" />
+
+        <BoxView Color="#80000000" />
+
+        <VerticalStackLayout 
+            Spacing="20"
+            Padding="30"
+            VerticalOptions="Center"
+            HorizontalOptions="Center">
+
+            <Label Text="Biblioteca"
+                   FontSize="70"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Start" />
+
+            <Label Text="IES Valle Inclán"
+                   FontSize="50"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center" />
+        </VerticalStackLayout>
+    </Grid>
+
+</ContentPage>
